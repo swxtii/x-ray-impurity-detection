@@ -1,0 +1,62 @@
+1.1 What Are "Impurities" in Medical X-ray Images?
+Impurities here refer to foreign objects, artifacts, or unintended materials present in medical X-ray images. These could include:
+
+External objects (e.g., jewelry, buttons, implants not belonging in the imaged body part)
+
+Imaging artifacts (e.g., sensor noise, motion blur, stitching errors)
+
+Unusual deposits or anomalies not related to pathology (e.g., contrast residue, surgical clips)
+
+Potential diagnostic errors or labeling mistakes.
+
+1.2 Domain & Use Case
+Domain: Medical X-ray images (radiographs), such as chest, abdominal, or bone X-rays.
+
+Use Case: Automated quality control for radiology labs, helping radiologists by flagging images compromised by impurities before diagnosis. This application can reduce diagnostic errors and streamline image acquisition workflows in clinics and hospitals.
+
+1.3 Project Output and Success Criteria
+Output: A deep learning model that automatically detects and localizes impurities in X-ray images, providing visual overlays/heatmaps highlighting detected regions.
+
+Success Metrics:
+
+Detection accuracy, precision, recall, F1-score
+
+False-positive and false-negative rates
+
+Localization quality (IoU for bounding boxes, if used)
+
+Professional deliverables: A research paper, open-source code, and (as permissible) annotated results or data splits.
+
+1.4 Project Statement
+This project aims to develop a deep learning-based system for automated detection of impurities in medical X-ray images, addressing the shortcomings of existing approaches—such as poor generalizability across datasets, sensitivity to bias, difficulty with artifact detection, and lack of explainability. The system will identify and localize impurities to enable cleaner datasets for diagnostic AI and support robust, error-minimized radiology workflows.
+
+What Makes This Approach Unique?
+After reviewing recent research and known errors in similar projects, these unique angles can set your work apart:
+
+Explicit focus on 'error modes' ignored in past work:
+Most studies focus on pathology detection, but artifact/impurity detection is underexplored and typically treated as noise rather than a target for robust detection.
+
+Bias & generalizability as central challenges:
+You will address domain and annotation bias by using multi-institutional, cross-country, and cross-device datasets and by implementing bias detection and mitigation strategies.
+
+Tackling dataset artifacts, shortcut learning, and label noise:
+Recent research highlights shortcut learning—models exploiting spurious correlations and data artifacts. You will implement tests to surface and guard against these shortcuts.
+
+Emphasis on explainability:
+Using visual heatmaps, ablation studies, and radiologist feedback to ensure your model’s decisions are interpretable and trustworthy to clinical end users.
+
+Quality-control utility:
+Focusing on impurity/artifact detection as a crucial first step for downstream diagnostic AI, which is rarely addressed yet critical in the pipeline.
+
+Key Errors & Limitations in Past Deep Learning Projects for Medical X-rays
+Bias in datasets: Many prior works overfit to specific hospitals, devices, or populations, harming model generalizability.
+
+Annotation biases and errors: Inconsistent or erroneous labels from limited annotators can “poison” learning outcomes.
+
+Artifact/impurity classes mostly ignored or removed, not detected: Studies often ignore or filter out images with impurities, leaving a major real-world blindspot.
+
+Shortcut learning: Models may “cheat” by exploiting non-medical cues (e.g., patient side markers, image borders), rather than actual impurity-related features.
+
+Lack of explainable AI and radiologist trust-building: Black-box predictions limit clinical adoption.
+
+Imbalanced data: Scarcity of labeled impurity cases is rarely addressed systematically, leading to poor sensitivity.
